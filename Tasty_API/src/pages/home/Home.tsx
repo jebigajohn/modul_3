@@ -21,29 +21,32 @@ export default function Home() {
     )
   }
   return (
-    <div className="mt-10 flex flex-col gap-10">
+    <div className=" flex flex-col gap-10">
       <h2 className="text-5xl text-[var(--mint)] font-light text-nowrap">
         Or go through our categories
       </h2>
-      <div className="grid grid-cols-3 gap-5 w-fit">
-        {states.categories.map((categorie: CategoryElement) => {
-          return (
-            <div key={categorie.idCategory}>
-              <Link to={`/category/${categorie.strCategory}`}>
-                <article className="bg-[var(--mint)] items-center flex flex-col p-4 rounded-2xl">
-                  <h3 className="text-white text-2xl">
-                    {categorie.strCategory}
-                  </h3>
-                  <img
-                    src={categorie.strCategoryThumb}
-                    alt={categorie.strCategory}
-                    className="w-[269px] h-[168px]"
-                  />
-                </article>
-              </Link>
-            </div>
-          )
-        })}
+      <div className="grid grid-cols-3 gap-5 ">
+        {states.categories.map((categorie: CategoryElement) => (
+          // ! Styling der verschiedenen Kategorie Farben mit variable
+          //       const bgColor =
+          // idx % 2 === 0 ? 'bg-[var(--mint)]' : 'bg-[var(--sage)]'
+          <Link
+            key={categorie.idCategory}
+            to={`/category/${categorie.strCategory}`}
+            // ! Styling der verschiedenen Kategorie Farben mit Tailwind
+            className="
+         rounded-2xl p-4 flex flex-col items-center
+        even:bg-[var(--mint)] odd:bg-[var(--sage)]
+      "
+          >
+            <h3 className="text-white text-2xl">{categorie.strCategory}</h3>
+            <img
+              src={categorie.strCategoryThumb}
+              alt={categorie.strCategory}
+              className="w-[269px] h-[168px]"
+            />
+          </Link>
+        ))}
       </div>
     </div>
   )

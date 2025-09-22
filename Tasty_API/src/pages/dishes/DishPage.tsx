@@ -24,7 +24,11 @@ export default function DishPage() {
   const dish = dishes[0]
   return (
     <div>
-      <img src={dish.strDishThumb} alt={dish.strDish} />
+      <img
+        src={dish.strDishThumb}
+        alt={dish.strDish}
+        className="w-[981px] h-[682px]"
+      />
       <h1>{dish.strDish}</h1>
       <p>{dish.strInstructions}</p>
 

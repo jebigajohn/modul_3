@@ -24,3 +24,10 @@ body {
   padding: 0;
   box-sizing: border-box;
 }
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Anzahl Zeilen */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

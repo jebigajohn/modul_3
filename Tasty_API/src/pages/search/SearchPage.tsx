@@ -24,17 +24,35 @@ export default function SearchPage() {
   if (!meals.length) return <p>No results found for "{term}"</p>
 
   return (
-    <div>
-      <h2>Search results for "{term}"</h2>
-      <div>
-        {meals.map((meal: Meal) => (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-5xl text-[var(--mint)] font-light text-nowrap">
+        Search results for “{term}”
+      </h2>
+
+      <div className="grid lg:grid-cols-4 sm:grid-cols-2 gap-5">
+        {meals.map((meal) => (
           <Link
             key={meal.idMeal}
             to={`/category/${meal.strMeal}/${meal.idMeal}`}
-            className=""
+            className="
+              rounded-2xl p-8 flex flex-col w-xs gap-5 items-center
+              even:bg-[var(--mint)] odd:bg-[var(--sage)]
+            "
           >
-            <img src={meal.strMealThumb} alt={meal.strMeal} />
-            <p>{meal.strMeal}</p>
+            <h3
+              className="
+                text-white text-2xl text-center font-light
+                line-clamp-2 h-[64px] flex items-center justify-center
+              "
+            >
+              {meal.strMeal}
+            </h3>
+
+            <img
+              src={meal.strMealThumb}
+              alt={meal.strMeal}
+              className="w-[269px] h-[168px] rounded-2xl object-cover"
+            />
           </Link>
         ))}
       </div>

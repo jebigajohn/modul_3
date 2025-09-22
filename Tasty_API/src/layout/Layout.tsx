@@ -4,7 +4,7 @@ import Footer from '../components/Footer'
 
 export default function Layout() {
   return (
-    <div className="flex flex-col justify-center items-center ">
+    <div className="flex flex-col  gap-20 items-center ">
       <Header />
       <Outlet />
       <Footer />
